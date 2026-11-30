@@ -1,20 +1,35 @@
+import { useState } from 'react';
 import {
-  Button, Container, MantineProvider, SimpleGrid, Stack, Title
+  Button, Container, MantineProvider, Select, SimpleGrid, Stack, Title
 } from '@mantine/core';
 import '@mantine/core/styles.css';
 
 import { algorithms } from './algorithms';
+import { createLightnessValues } from './utils/createLightnessValues';
+import { shuffle } from './utils/shuffle';
 import { sortLanes } from './data/sortLanes';
 import SortPanel from './components/sortPanel';
 import { useSortRace } from './hooks/useSortRace';
 
-// 90から30まで4ずつ小さくなっていく数列を生成
-const lightnessValues: number[] = Array.from({length: 64}, (_, index) => 90 - (60 * index) / 63);
+const INITIAL_VALUES = createLightnessValues(64);
 
 export default function App() {
+  const [elementCount, setElementCount] = useState(64);
+
   const {
-    states, run, stop, shuffleOne, runAll, stopAll, shuffleAll
-  } = useSortRace(lightnessValues);
+    states, run, stop, shuffleOne, runAll, stopAll, shuffleAll, resetValues
+  } = useSortRace(INITIAL_VALUES);
+
+  function changeElementCount(value: string | null){
+    if(value == null){
+      return;
+    }
+
+    const count = Number(value);
+
+    setElementCount(count);
+    resetValues(shuffle(createLightnessValues(count)));    
+  }
   
   return (
     <MantineProvider defaultColorScheme = "light">
@@ -22,8 +37,23 @@ export default function App() {
         <Stack gap = "md">
           <Title order = {1} size = "h2">Gradient Sort</Title>
 
-          {/* 制御のためのボタン群を配置する部分 */}
-          <div style = {{display: 'flex', flexWrap: 'wrap', gap: 8}}>
+          {/* ソート対象の要素数と制御のためのボタン群を配置する部分 */}
+          <div style = {{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8}}>
+            <div style = {{display: 'flex', alignItems: 'center', gap: 8}}>
+              <label htmlFor = "element-count" style = {{fontSize: 14, whiteSpace: 'nowrap'}}>
+                要素数
+              </label>
+
+              <Select 
+                id = "element-count" value = {String(elementCount)} onChange = {changeElementCount}
+                data = {[
+                  {value: '16', label: '16個'}, {value: '32', label: '32個'}, {value: '64', label: '64個'},
+                  {value: '128', label: '128個'}, {value: '256', label: '256個'}
+                ]}
+                allowDeselect = {false} w = {300} maw = "100%"
+              />
+            </div>
+
             <Button variant = "light" onClick = {shuffleAll}>
               全体をシャッフル
             </Button>

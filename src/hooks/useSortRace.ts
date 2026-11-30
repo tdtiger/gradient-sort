@@ -157,8 +157,17 @@ export function useSortRace(initialValues: readonly number[]){
         publish(createStates(sharedInputRef.current));
     }
 
+    // 明度配列を作り直すときに呼び出される
+    function resetValues(input: readonly number[]){
+        iteratorsRef.current = {};
+
+        sharedInputRef.current = [...input];
+
+        publish(createStates(sharedInputRef.current));
+    }
+
     return{
         states, run, stop, shuffleOne,
-        runAll, stopAll, shuffleAll
+        runAll, stopAll, shuffleAll, resetValues
     };
 }
