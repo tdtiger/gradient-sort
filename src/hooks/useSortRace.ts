@@ -102,7 +102,7 @@ export function useSortRace(initialValues: readonly number[]){
         const current = statesRef.current;
 
         publish({
-            ...current, [id]: {...current[id], states: 'stopped'}
+            ...current, [id]: {...current[id], status: 'stopped'}
         });
     }
 

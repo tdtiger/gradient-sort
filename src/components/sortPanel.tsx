@@ -1,4 +1,8 @@
-import { Button, Card, Title } from '@mantine/core';
+import { useState } from 'react';
+
+import { Button, Card, ColorInput, Title } from '@mantine/core';
+
+import { getTileColor } from '../utils/getTileColor';
 import type { SortLane } from '../data/sortLanes';
 import type { SortStatus } from '../types/sort';
 
@@ -19,6 +23,8 @@ const statusLabels: Record<SortStatus, string> = {
 // ソートごとの表示領域をカードで作成
 export default function SortPanel({lane, values, status, canRun, onRun, onStop, onShuffle}: SortPanelProps){
     const isRunning = (status === 'running');
+
+    const [baseColor, setBaseColor] = useState(() => `hsl(${lane.hue}, 80%, 50%)`);
 
     return(
         <Card 
@@ -55,14 +61,20 @@ export default function SortPanel({lane, values, status, canRun, onRun, onStop, 
                 </Button>
             </div>
 
+            {/* カラーバーのベースカラーを選ぶ部分 */}
+            <ColorInput 
+                label = "基準色" size = "xs" format = "hsl" value = {baseColor}
+                onChange = {setBaseColor} disallowInput withEyeDropper = {false} mb = "sm"
+            />
+
             {/* ソートするカラーバーを表示する部分 */}
             <div style = {{display: 'flex', gap: 1}}>
                 {values.map((lightness) => (
                     <div
-                        key = {lightness} title = {`明度：${lightness}%`}
+                        key = {lightness} title = {`濃淡の値：${lightness.toFixed(1)}`}
                         style = {{
                             flex: 1, minWidth: 0, height: 40, borderRadius: 2,
-                            backgroundColor: `hsl(${lane.hue}, 80%, ${lightness}%)`
+                            backgroundColor: getTileColor(baseColor, lightness)
                         }}
                     />
                 ))}
