@@ -9,7 +9,7 @@ import SortPanel from './components/sortPanel';
 import { useSortRace } from './hooks/useSortRace';
 
 // 90から30まで4ずつ小さくなっていく数列を生成
-const lightnessValues: number[] = Array.from({length: 16}, (_, index) => 90 - (60 * index) / 15);
+const lightnessValues: number[] = Array.from({length: 64}, (_, index) => 90 - (60 * index) / 63);
 
 export default function App() {
   const {
