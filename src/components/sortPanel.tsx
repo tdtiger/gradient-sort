@@ -56,7 +56,7 @@ export default function SortPanel({lane, values, status, canRun, onRun, onStop, 
             </div>
 
             {/* ソートするカラーバーを表示する部分 */}
-            <div style = {{display: 'flex', gap: 2}}>
+            <div style = {{display: 'flex', gap: 1}}>
                 {values.map((lightness) => (
                     <div
                         key = {lightness} title = {`明度：${lightness}%`}

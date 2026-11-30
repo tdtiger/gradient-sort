@@ -69,7 +69,7 @@ export function useSortRace(initialValues: readonly number[]){
             if(changed){
                 publish(next);
             }
-        }, 100);
+        }, 50);
 
         return () => {
             window.clearInterval(timer);
