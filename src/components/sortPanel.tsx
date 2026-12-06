@@ -35,9 +35,9 @@ export default function SortPanel({lane, values, status, canRun, comparisons, wr
             {/* ソート名と状態を表示する部分 */}
             <div style = {{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                gap: 8, marginBottom: 8
+                gap: 8, marginBottom: 4
             }}>
-                <Title order = {2} size = "h5">
+                <Title order = {2} size = "h6">
                     {lane.name}
                 </Title>
 
@@ -46,9 +46,9 @@ export default function SortPanel({lane, values, status, canRun, comparisons, wr
                 </span>
             </div>
 
-            {/* ボタン群を配置する部分 */}
+            {/* ボタン群とカラーピッカーを配置する部分 */}
             <div style = {{
-                display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12
+                display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 6
             }}>
                 <Button size = "xs" variant = "light" onClick = {onShuffle} disabled = {!canRun || isRunning}>
                     シャッフル
@@ -61,13 +61,12 @@ export default function SortPanel({lane, values, status, canRun, comparisons, wr
                 <Button size = "xs" variant = "default" onClick = {onStop} disabled = {!isRunning}>
                     停止
                 </Button>
-            </div>
 
-            {/* カラーバーのベースカラーを選ぶ部分 */}
-            <ColorInput 
-                label = "基準色" size = "xs" format = "hsl" value = {baseColor}
-                onChange = {setBaseColor} disallowInput withEyeDropper = {false} mb = "sm"
-            />
+                <ColorInput 
+                    aria-label = {`${lane.id}の基準色`} size = "xs" format = "hsl" value = {baseColor}
+                    onChange = {setBaseColor} disallowInput withEyeDropper = {false} style = {{flex: '1 1 150px', minWidth: 0}}
+                />
+            </div>
 
             {/* ソートするカラーバーを表示する部分 */}
             <div style = {{display: 'flex', gap: 1}}>
@@ -75,7 +74,7 @@ export default function SortPanel({lane, values, status, canRun, comparisons, wr
                     <div
                         key = {lightness} title = {`濃淡の値：${lightness.toFixed(1)}`}
                         style = {{
-                            flex: 1, minWidth: 0, height: 40, borderRadius: 2,
+                            flex: 1, minWidth: 0, height: 32, borderRadius: 2,
                             backgroundColor: getTileColor(baseColor, lightness)
                         }}
                     />
@@ -83,7 +82,7 @@ export default function SortPanel({lane, values, status, canRun, comparisons, wr
             </div>
 
             {/* 比較回数と書き込み回数を表示する部分 */}
-            <div style = {{marginTop: 8, fontSize: 12}}>
+            <div style = {{marginTop: 4, fontSize: 12, lineHeight: 1.4}}>
                 比較：{comparisons.toLocaleString()}回
                 {'/'}
                 書き込み：{writes.toLocaleString()}回

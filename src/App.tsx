@@ -33,9 +33,9 @@ export default function App() {
   
   return (
     <MantineProvider defaultColorScheme = "light">
-      <Container fluid py = "md">
-        <Stack gap = "md">
-          <Title order = {1} size = "h2">Gradient Sort</Title>
+      <Container fluid py = {8}>
+        <Stack gap = {8}>
+          <Title order = {1} size = "h3">Gradient Sort</Title>
 
           {/* ソート対象の要素数と制御のためのボタン群を配置する部分 */}
           <div style = {{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8}}>
@@ -50,25 +50,25 @@ export default function App() {
                   {value: '16', label: '16個'}, {value: '32', label: '32個'}, {value: '64', label: '64個'},
                   {value: '128', label: '128個'}, {value: '256', label: '256個'}
                 ]}
-                allowDeselect = {false} w = {300} maw = "100%"
+                allowDeselect = {false} size = "xs" w = {100} maw = "100%"
               />
             </div>
 
-            <Button variant = "light" onClick = {shuffleAll}>
+            <Button variant = "light" size = "xs" onClick = {shuffleAll}>
               全体をシャッフル
             </Button>
 
-            <Button onClick = {runAll}>
+            <Button size = "xs" onClick = {runAll}>
               全て同時実行
             </Button>
 
-            <Button variant = "default" onClick = {stopAll}>
+            <Button variant = "default" size = "xs" onClick = {stopAll}>
               全て停止
             </Button>
           </div>
 
           {/* 各ソート手法のカードを表示する部分 */}
-          <SimpleGrid cols = {{base: 1, sm: 2}} spacing = "sm">
+          <SimpleGrid cols = {{base: 1, sm: 2}} spacing = {8}>
             {sortLanes.map((lane) => (
               <SortPanel
                 key = {lane.id} lane = {lane} values = {states[lane.id].values}
