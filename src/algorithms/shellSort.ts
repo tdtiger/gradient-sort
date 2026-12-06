@@ -1,5 +1,5 @@
 import type { SortStep } from '../types/sort.ts';
-import { lessThan, swap } from './operations.ts';
+import { lessThan } from './operations.ts';
 
 // シェルソートを行う関数
 export function* shellSort(input: readonly number[]): Generator<SortStep, void, unknown>{
