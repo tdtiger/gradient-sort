@@ -34,6 +34,9 @@ export function useSortRace(initialValues: readonly number[]){
     const sharedInputRef = useRef([...initialValues]);
 
     const iteratorsRef = useRef<Partial<Record<SortId, SortIterator>>>({});
+
+    // 一括実行時に作成されたジェネレータの参照
+    const raceIteratorsRef = useRef<Partial<Record<SortId, SortIterator>>>({});
     
     const publish = useCallback((next: SortStates) => {
         statesRef.current = next;
@@ -92,6 +95,29 @@ export function useSortRace(initialValues: readonly number[]){
                 next[lane.id] = laneState;
             }
 
+            const race = raceIteratorsRef.current;
+            const raceBogo = race.bogo;
+
+            if(raceBogo){
+                if(iteratorsRef.current.bogo !== raceBogo){
+                    raceIteratorsRef.current = {};
+                }
+                else{
+                    const othersRunning = sortLanes.some((lane) => 
+                        lane.id !== 'bogo' && race[lane.id] !== undefined && iteratorsRef.current[lane.id] === race[lane.id]
+                    );
+
+                    if(!othersRunning){
+                        delete iteratorsRef.current.bogo;
+                        raceIteratorsRef.current = {};
+
+                        next.bogo = {...next.bogo, status: 'cutoff'};
+
+                        changed = true;
+                    }
+                }
+            }
+
             if(changed){
                 publish(next);
             }
@@ -100,6 +126,7 @@ export function useSortRace(initialValues: readonly number[]){
         return () => {
             window.clearInterval(timer);
             iteratorsRef.current = {};
+            raceIteratorsRef.current = {};
         };
     }, [publish]);
 
@@ -115,7 +142,7 @@ export function useSortRace(initialValues: readonly number[]){
         iteratorsRef.current[id] = algorithm(current[id].values);
 
         publish({
-            ...current, [id]: { ...createStates(current[id].values), status: 'running'}
+            ...current, [id]: { ...createState(current[id].values), status: 'running'}
         });
     }
 
@@ -129,7 +156,7 @@ export function useSortRace(initialValues: readonly number[]){
         const current = statesRef.current;
 
         publish({
-            ...current, [id]: {...createStates(current[id].values), status: 'stopped'}
+            ...current, [id]: {...current[id], status: 'stopped'}
         });
     }
 
@@ -145,6 +172,7 @@ export function useSortRace(initialValues: readonly number[]){
 
     function runAll(){
         iteratorsRef.current = {};
+        raceIteratorsRef.current = {};
 
         const next = createStates(sharedInputRef.current);
 
@@ -159,11 +187,21 @@ export function useSortRace(initialValues: readonly number[]){
             next[lane.id].status = 'running';
         }
 
+        const hasOtherSorts = sortLanes.some((lane) => 
+            lane.id !== 'bogo' && iteratorsRef.current[lane.id] !== undefined
+        );
+
+        // 一括実行時ならボゴソートの打ち切りを有効
+        if(iteratorsRef.current.bogo && hasOtherSorts){
+            raceIteratorsRef.current = {...iteratorsRef.current};
+        }
+
         publish(next);
     }
 
     function stopAll(){
         iteratorsRef.current = {};
+        raceIteratorsRef.current = {};
 
         const next = {...statesRef.current};
 
@@ -178,6 +216,7 @@ export function useSortRace(initialValues: readonly number[]){
 
     function shuffleAll(){
         iteratorsRef.current = {};
+        raceIteratorsRef.current = {};
 
         sharedInputRef.current = shuffle(sharedInputRef.current);
 
@@ -187,6 +226,7 @@ export function useSortRace(initialValues: readonly number[]){
     // 明度配列を作り直すときに呼び出される
     function resetValues(input: readonly number[]){
         iteratorsRef.current = {};
+        raceIteratorsRef.current = {};
 
         sharedInputRef.current = [...input];
 

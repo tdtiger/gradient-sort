@@ -8,7 +8,8 @@ export type SortId =
     | 'quick'
     | 'merge'
     | 'bogo'
-    | 'stalin';
+    // | 'stalin'
+    ;
 
 export type SortAlgorithm = (input: readonly number[])
     => Generator<SortStep, void, unknown>;
@@ -19,6 +20,7 @@ export type SortStatus =
     | 'running'
     | 'done'
     | 'stopped'
+    | 'cutoff'
     | 'error';
 
 export type SortState = {
