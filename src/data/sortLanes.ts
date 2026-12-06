@@ -16,5 +16,5 @@ export const sortLanes: SortLane[] = [
     {id: 'quick', name: 'クイックソート', hue: 180},
     {id: 'merge', name: 'マージソート', hue: 220},
     {id: 'bogo', name: 'ボゴソート', hue: 280},
-    {id: 'stalin', name: 'スターリンソート', hue: 320}
+    // {id: 'stalin', name: 'スターリンソート', hue: 320}
 ]

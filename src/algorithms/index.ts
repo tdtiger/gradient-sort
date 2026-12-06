@@ -5,6 +5,7 @@ import { shellSort } from "./shellSort";
 import { heapSort } from "./heapSort";
 import { quickSort } from "./quickSort";
 import { mergeSort } from "./mergeSort";
+import { bogoSort } from "./bogoSort";
 import type { SortAlgorithm, SortId } from '../types/sort';
 
 // 実装済みのソートを登録
@@ -15,5 +16,6 @@ export const algorithms: Partial<Record<SortId, SortAlgorithm>> = {
     shell: shellSort,
     heap: heapSort,
     quick: quickSort,
-    merge: mergeSort
+    merge: mergeSort,
+    bogo: bogoSort
 };

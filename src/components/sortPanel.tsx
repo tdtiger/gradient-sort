@@ -19,7 +19,7 @@ type SortPanelProps = {
 };
 
 const statusLabels: Record<SortStatus, string> = {
-    idle: '待機中', running: '実行中', done: '完了', stopped: '停止', error:'エラー'
+    idle: '待機中', running: '実行中', done: '完了', stopped: '停止', cutoff: '打ち切り', error: 'エラー'
 }
 
 // ソートごとの表示領域をカードで作成
