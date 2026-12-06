@@ -30,7 +30,8 @@ export default function SortPanel({lane, values, status, canRun, comparisons, wr
 
     return(
         <Card 
-            component = "section" withBorder padding = "sm" radius = "md" style = {{minWidth: 0}}
+            component = "section" withBorder padding = "sm" radius = "md"
+            shadow = "md" style = {{minWidth: 0}}
         >
             {/* ソート名と状態を表示する部分 */}
             <div style = {{

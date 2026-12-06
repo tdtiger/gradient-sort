@@ -3,6 +3,7 @@ import {
   Button, Container, MantineProvider, Select, SimpleGrid, Stack, Title
 } from '@mantine/core';
 import '@mantine/core/styles.css';
+import { IconArrowsShuffle, IconPlayerPlay, IconPlayerStop } from '@tabler/icons-react';
 
 import { algorithms } from './algorithms';
 import { createLightnessValues } from './utils/createLightnessValues';
@@ -54,21 +55,21 @@ export default function App() {
               />
             </div>
 
-            <Button variant = "light" size = "xs" onClick = {shuffleAll}>
+            <Button variant = "light" size = "xs" onClick = {shuffleAll} leftSection = {<IconArrowsShuffle size = {16} aria-hidden = "true"/>}>
               全体をシャッフル
             </Button>
 
-            <Button size = "xs" onClick = {runAll}>
+            <Button size = "xs" onClick = {runAll} leftSection = {<IconPlayerPlay size = {16} aria-hidden = "true"/>}>
               全て同時実行
             </Button>
 
-            <Button variant = "default" size = "xs" onClick = {stopAll}>
+            <Button variant = "default" size = "xs" onClick = {stopAll} leftSection = {<IconPlayerStop size = {16} aria-hidden = "true"/>}>
               全て停止
             </Button>
           </div>
 
           {/* 各ソート手法のカードを表示する部分 */}
-          <SimpleGrid cols = {{base: 1, sm: 2}} spacing = {8}>
+          <SimpleGrid cols = {{base: 1, sm: 2}} spacing = {16}>
             {sortLanes.map((lane) => (
               <SortPanel
                 key = {lane.id} lane = {lane} values = {states[lane.id].values}
