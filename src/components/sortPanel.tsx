@@ -83,13 +83,13 @@ export default function SortPanel({lane, values, status, canRun, comparisons, wr
             </div>
 
             {/* 比較回数と書き込み回数を表示する部分 */}
-            <div style = {{marginTop: 4, fontSize: 12, lineHeight: 1.4}}>
+            {/* <div style = {{marginTop: 4, fontSize: 12, lineHeight: 1.4}}>
                 比較：{comparisons.toLocaleString()}回
                 {'/'}
                 書き込み：{writes.toLocaleString()}回
                 {'/'}
                 合計：{(comparisons + writes).toLocaleString()}操作
-            </div>
+            </div> */}
         </Card>
     );
 }
