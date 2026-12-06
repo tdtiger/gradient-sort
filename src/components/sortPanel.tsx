@@ -23,7 +23,9 @@ const statusLabels: Record<SortStatus, string> = {
 }
 
 // ソートごとの表示領域をカードで作成
-export default function SortPanel({lane, values, status, canRun, comparisons, writes, onRun, onStop, onShuffle}: SortPanelProps){
+export default function SortPanel({lane, values, status, canRun, 
+        // comparisons, writes,
+        onRun, onStop, onShuffle}: SortPanelProps){
     const isRunning = (status === 'running');
 
     const [baseColor, setBaseColor] = useState(() => `hsl(${lane.hue}, 80%, 50%)`);
