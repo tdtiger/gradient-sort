@@ -11,7 +11,7 @@ export type SortId =
     | 'stalin';
 
 export type SortAlgorithm = (input: readonly number[])
-    => Generator<number[], void, unknown>;
+    => Generator<SortStep, void, unknown>;
 
 // 状態を表すための型
 export type SortStatus =
@@ -24,6 +24,13 @@ export type SortStatus =
 export type SortState = {
     values: number[];
     status: SortStatus;
+    comparisons: number;
+    writes: number;
 };
 
 export type SortStates = Record<SortId, SortState>;
+
+export type SortStep = {
+    type: 'compare' | 'write';
+    values?: number[];
+};

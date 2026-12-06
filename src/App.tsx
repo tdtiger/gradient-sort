@@ -73,6 +73,7 @@ export default function App() {
               <SortPanel
                 key = {lane.id} lane = {lane} values = {states[lane.id].values}
                 status = {states[lane.id].status} canRun = {algorithms[lane.id] !== undefined}
+                comparisons = {states[lane.id].comparisons} writes = {states[lane.id].writes}
                 onRun = {() => run(lane.id)} onStop = {() => stop(lane.id)} onShuffle = {() => shuffleOne(lane.id)}
               />
             ))}

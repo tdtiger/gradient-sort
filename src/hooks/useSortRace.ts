@@ -3,15 +3,21 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { algorithms } from "../algorithms";
 import { sortLanes } from "../data/sortLanes";
 import { shuffle } from "../utils/shuffle";
-import type { SortAlgorithm, SortId, SortStates } from "../types/sort";
+import type { SortAlgorithm, SortId, SortState, SortStates } from "../types/sort";
 
 type SortIterator = ReturnType<SortAlgorithm>;
+
+function createState(input: readonly number[]): SortState{
+    return{
+        values: [...input], status: 'idle', comparisons: 0, writes: 0
+    };
+}
 
 // 全てのソート手法領域に、同じ並びの配列を提供
 function createStates(input: readonly number[]): SortStates{
     return Object.fromEntries(
         sortLanes.map((lane) => [
-            lane.id, {values: [...input], status: 'idle'}
+            lane.id, createState(input)
         ])
     ) as SortStates;
 }
@@ -35,6 +41,9 @@ export function useSortRace(initialValues: readonly number[]){
     }, []);
 
     useEffect(() => {
+        const operationsPerTick = 20;
+        const intervalMs = 20;
+
         const timer = window.setInterval(() => {
             const next = { ...statesRef.current };
             let changed = false;
@@ -47,29 +56,46 @@ export function useSortRace(initialValues: readonly number[]){
 
                 changed = true;
 
+                const laneState: SortState = {...next[lane.id]};
+
                 try{
-                    const step = iterator.next();
+                    for(let i = 0; i < operationsPerTick; i++){
+                        const step = iterator.next();
 
-                    if(step.done === true){
-                        delete iteratorsRef.current[lane.id];
+                        if(step.done === true){
+                            delete iteratorsRef.current[lane.id];
+                            laneState.status = 'done';
+                            break;
+                        }
 
-                        next[lane.id] = { ...next[lane.id], status: 'done'};
-                    }
-                    else{
-                        next[lane.id] = { values: step.value, status: 'running'};
+                        const operation = step.value;
+
+                        if(operation.type === 'compare'){
+                            laneState.comparisons += 1;
+                        }
+                        else{
+                            laneState.writes += 1;
+                        }
+
+                        if(operation.values !== undefined){
+                            laneState.values = operation.values;
+                        }
                     }
                 }
                 catch(error){
                     delete iteratorsRef.current[lane.id];
-                    next[lane.id] = { ...next[lane.id], status: 'error'};
+                    laneState.status = 'error';
+
                     console.error(`${lane.id}の実行に失敗`, error);
                 }
+
+                next[lane.id] = laneState;
             }
 
             if(changed){
                 publish(next);
             }
-        }, 50);
+        }, intervalMs);
 
         return () => {
             window.clearInterval(timer);
@@ -77,6 +103,7 @@ export function useSortRace(initialValues: readonly number[]){
         };
     }, [publish]);
 
+    // 個別実行
     function run(id:SortId){
         const algorithm = algorithms[id];
         if(!algorithm || iteratorsRef.current[id]){
@@ -88,7 +115,7 @@ export function useSortRace(initialValues: readonly number[]){
         iteratorsRef.current[id] = algorithm(current[id].values);
 
         publish({
-            ...current, [id]: { ...current[id], status: 'running'}
+            ...current, [id]: { ...createStates(current[id].values), status: 'running'}
         });
     }
 
@@ -102,7 +129,7 @@ export function useSortRace(initialValues: readonly number[]){
         const current = statesRef.current;
 
         publish({
-            ...current, [id]: {...current[id], status: 'stopped'}
+            ...current, [id]: {...createStates(current[id].values), status: 'stopped'}
         });
     }
 
@@ -112,7 +139,7 @@ export function useSortRace(initialValues: readonly number[]){
         const current = statesRef.current;
 
         publish({
-            ...current, [id]: {values: shuffle(current[id].values), status: 'idle'}
+            ...current, [id]: createState(shuffle(current[id].values))
         });
     }
 

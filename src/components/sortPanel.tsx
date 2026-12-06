@@ -11,6 +11,8 @@ type SortPanelProps = {
     values: number[];
     status: SortStatus;
     canRun: boolean;
+    comparisons: number,
+    writes: number;
     onRun: () => void;
     onStop: () => void;
     onShuffle: () => void;
@@ -21,7 +23,7 @@ const statusLabels: Record<SortStatus, string> = {
 }
 
 // ソートごとの表示領域をカードで作成
-export default function SortPanel({lane, values, status, canRun, onRun, onStop, onShuffle}: SortPanelProps){
+export default function SortPanel({lane, values, status, canRun, comparisons, writes, onRun, onStop, onShuffle}: SortPanelProps){
     const isRunning = (status === 'running');
 
     const [baseColor, setBaseColor] = useState(() => `hsl(${lane.hue}, 80%, 50%)`);
@@ -78,6 +80,15 @@ export default function SortPanel({lane, values, status, canRun, onRun, onStop, 
                         }}
                     />
                 ))}
+            </div>
+
+            {/* 比較回数と書き込み回数を表示する部分 */}
+            <div style = {{marginTop: 8, fontSize: 12}}>
+                比較：{comparisons.toLocaleString()}回
+                {'/'}
+                書き込み：{writes.toLocaleString()}回
+                {'/'}
+                合計：{(comparisons + writes).toLocaleString()}操作
             </div>
         </Card>
     );
