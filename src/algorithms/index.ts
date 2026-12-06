@@ -3,6 +3,7 @@ import { selectionSort } from "./selectionSort";
 import { insertionSort } from "./insertionSort";
 import { shellSort } from "./shellSort";
 import { heapSort } from "./heapSort";
+import { quickSort } from "./quickSort";
 import type { SortAlgorithm, SortId } from '../types/sort';
 
 // 実装済みのソートを登録
@@ -11,5 +12,6 @@ export const algorithms: Partial<Record<SortId, SortAlgorithm>> = {
     selection: selectionSort,
     insertion: insertionSort,
     shell: shellSort,
-    heap: heapSort
+    heap: heapSort,
+    quick: quickSort
 };
